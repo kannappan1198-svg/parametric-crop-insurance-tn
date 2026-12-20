@@ -29,3 +29,7 @@ xgb_*.json
 # OS and IDE
 Thumbs.db
 .vscode/
+experiment_A_B_xgboost.py
+experiment_C_yield_deviation_xgboost.py
+fetch_rainfall_temp_tn_2002.py
+train_crop_yield_xgboost_rf.py
