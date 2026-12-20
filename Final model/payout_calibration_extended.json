@@ -1,0 +1,61 @@
+{
+  "payout_tiers": [
+    [
+      70,
+      1.0
+    ],
+    [
+      50,
+      0.75
+    ],
+    [
+      35,
+      0.5
+    ],
+    [
+      20,
+      0.25
+    ],
+    [
+      0,
+      0.0
+    ]
+  ],
+  "stage1_threshold": 0.8500000000000002,
+  "payout_mode": "soft_gate",
+  "soft_gate_margin": 0.1,
+  "payout_mode_note": "Hard 0/1 gate everywhere except a 0.10-wide band just below the threshold, where payout ramps linearly with proba instead of cliffing to 0. Full-range continuous scaling (compute_payout_continuous) was tested and rejected: the severity regressor, trained only on loss-event rows, extrapolates a mean ~36% severity even on confidently-negative rows, so scaling it by proba across the whole range leaked payout onto ~99% of true negatives. See extended_model_results.json's payout_comparison_* for the measured trade-off.",
+  "features_used": [
+    "district",
+    "crop",
+    "ndvi_annual_mean",
+    "ndvi_annual_max",
+    "ndvi_kharif_mean",
+    "tmax_premonsoon_mean",
+    "precip_premonsoon_sum",
+    "precip_kharif_sum_monthly",
+    "tmax_kharif_mean_monthly",
+    "precip_rabi_sum",
+    "tmax_rabi_mean",
+    "kharif_dry_month_count",
+    "kharif_hot_month_count",
+    "SPI_6_kharif",
+    "SPEI_6_kharif",
+    "SPI_12_annual",
+    "SPEI_12_annual"
+  ],
+  "best_hyperparams": {
+    "clf_n_estimators": 369,
+    "clf_max_depth": 5,
+    "clf_lr": 0.06920915996225051,
+    "clf_subsample": 0.6221427166302415,
+    "clf_colsample": 0.8033181249666275,
+    "clf_min_child_weight": 1,
+    "reg_n_estimators": 191,
+    "reg_max_depth": 2,
+    "reg_lr": 0.010385805947810254,
+    "reg_subsample": 0.9209211591091494,
+    "reg_colsample": 0.9374216161943562,
+    "reg_min_child_weight": 7
+  }
+}

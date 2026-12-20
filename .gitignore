@@ -1,0 +1,31 @@
+﻿# Secrets
+.env
+*.key
+
+# Environments and caches
+venv/
+.venv/
+__pycache__/
+*.pyc
+model_cache/
+
+# Datasets
+*.csv
+*.xlsx
+*.xls
+*.txt
+!requirements.txt
+
+# Generated outputs
+experiment_ab_outputs/
+experiment_c_yield_deviation/
+model_outputs/
+
+# Trained models
+xgb_*.json
+*.pkl
+*.joblib
+
+# OS and IDE
+Thumbs.db
+.vscode/
