@@ -49,11 +49,19 @@ Climate + NDVI + yield data
 
 ## Results
 
-| Model | Metric | Score |
-|---|---|---|
-| Stage 1 classifier | F1 | TODO |
-| Stage 1 classifier | Precision / Recall | TODO |
-| Stage 2 regressor (loss rows) | RMSE / MAE / R² | TODO |
+Metric	Grouped 5-fold CV	Chronological holdout (2019–2023)
+F1 score	0.279	0.250
+Precision	0.221	0.200
+Recall	0.379	0.333
+True negatives	2117	503
+False positives	338	24
+False negatives	157	12
+True positives	96	6
+Severity RMSE	18.25	17.13
+Severity MAE	13.61	13.20
+Severity R²	0.106	0.420
+Classifier threshold	0.89	0.89
+
 
 Evaluation: GroupKFold (5 folds, by year) and a chronological holdout (train ≤2018, test 2019 to 2023).
 
